@@ -1,0 +1,494 @@
+:root {
+  --linen: #f4efea;
+  --linen-alt: #eae2da;
+  --plum: #3b1e28;
+  --plum-dark: #28131a;
+  --olive: #4a5d4e;
+  --ink: #241e20;
+  --muted: #62585b;
+  --line: #d4c9bf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--ink);
+  font-family: "PT Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+.mono-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--olive);
+  display: block;
+  margin-bottom: 6px;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0 0 14px;
+}
+
+h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+
+/* Split Layout */
+.split-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  min-height: 100vh;
+}
+
+.side-panel {
+  background: var(--plum);
+  color: var(--linen);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.side-panel .mono-label {
+  color: #cdb6be;
+}
+
+.brand-name {
+  font-size: 48px;
+  margin-bottom: 14px;
+  color: #f9f5f0;
+}
+
+.side-desc {
+  margin: 0;
+  color: #dfd3d7;
+  font-size: 15px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #593542;
+}
+
+.side-nav a {
+  padding: 12px 0;
+  text-decoration: none;
+  border-bottom: 1px solid #593542;
+  font-weight: 700;
+  font-size: 15px;
+  color: #f4efea;
+}
+
+.side-nav a:hover {
+  color: #e6c697;
+}
+
+.side-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.contact-item a,
+.contact-item span:last-child {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Main Flow */
+.main-flow {
+  padding: 0;
+}
+
+.block {
+  padding: 44px 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.block-olive {
+  background: var(--olive);
+  color: var(--linen);
+}
+
+.block-olive .mono-label {
+  color: #d4e0d6;
+}
+
+.block-head {
+  margin-bottom: 24px;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 9px 14px;
+  font-family: "PT Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  background: transparent;
+  border: 1px solid var(--plum);
+  color: var(--plum);
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--plum);
+  color: var(--linen);
+}
+
+.budget-select select {
+  padding: 9px 12px;
+  font-family: "PT Sans", sans-serif;
+  font-size: 14px;
+  background: var(--linen-alt);
+  border: 1px solid var(--plum);
+  color: var(--ink);
+}
+
+/* Catalog List (2-column editorial rows, NOT 3 cards in a row) */
+.catalog-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.bouquet-item {
+  border: 1px solid var(--line);
+  background: #f8f5f1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.bouquet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.bouquet-top h3 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.bouquet-price {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--plum);
+  white-space: nowrap;
+}
+
+.bouquet-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.bouquet-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.bouquet-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--olive);
+}
+
+.pick-bouquet {
+  padding: 7px 14px;
+  font-family: "PT Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--plum);
+  color: var(--linen);
+  border: 1px solid var(--plum);
+  cursor: pointer;
+}
+
+.pick-bouquet:hover {
+  background: var(--plum-dark);
+}
+
+/* Delivery rows */
+.delivery-rows {
+  border-top: 1px solid #758a79;
+}
+
+.del-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #758a79;
+}
+
+.del-key {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.del-val {
+  color: #e6ece7;
+  align-self: center;
+}
+
+/* Form */
+.flower-form {
+  max-width: 680px;
+}
+
+.form-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: "PT Sans", sans-serif;
+  font-size: 15px;
+  background: #f8f5f1;
+  border: 1px solid var(--plum);
+  color: var(--ink);
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-plum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-family: "PT Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--plum);
+  color: var(--linen);
+  border: 1px solid var(--plum);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-plum:hover {
+  background: var(--plum-dark);
+}
+
+.btn-line {
+  padding: 12px 20px;
+  font-family: "PT Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  background: transparent;
+  color: var(--plum);
+  border: 1px solid var(--plum);
+  cursor: pointer;
+}
+
+.order-result {
+  max-width: 680px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.order-preview {
+  background: #f8f5f1;
+  border: 1px solid var(--line);
+  padding: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  margin: 8px 0 12px;
+}
+
+.order-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.order-status {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--plum);
+}
+
+/* Footer */
+.footer {
+  padding: 28px 48px;
+  background: var(--linen-alt);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer strong {
+  color: var(--ink);
+}
+
+.footer p {
+  margin: 4px 0 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 30, 32, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: var(--linen);
+  border: 1px solid var(--plum);
+  width: min(560px, 100%);
+  padding: 22px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.modal-close {
+  background: none;
+  border: 1px solid var(--plum);
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-box p {
+  margin: 0 0 10px;
+}
+
+@media (max-width: 980px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    position: static;
+    height: auto;
+  }
+
+  .block,
+  .footer {
+    padding: 32px 20px;
+  }
+
+  .catalog-list,
+  .form-two,
+  .del-row {
+    grid-template-columns: 1fr;
+  }
+}

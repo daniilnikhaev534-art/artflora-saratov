@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АртФлора — Цветочная мастерская в Саратове</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="split-layout">
+    <aside class="side-panel">
+      <div class="side-top">
+        <div class="mono-label">САРАТОВ · РОЗНИЦА И ДОСТАВКА</div>
+        <h1 class="brand-name">АртФлора</h1>
+        <p class="side-desc">
+          Собираем авторские букеты и цветочные композиции в Саратове без посредников и наценок маркетплейсов.
+        </p>
+      </div>
+
+      <nav class="side-nav" aria-label="Навигация">
+        <a href="#catalog">Подбор букета</a>
+        <a href="#delivery">Доставка и оплата</a>
+        <a href="#order">Оформить заказ</a>
+        <a href="#legal">Реквизиты ООО</a>
+      </nav>
+
+      <div class="side-contacts">
+        <div class="contact-item">
+          <span class="mono-label">ТЕЛЕФОН МАСТЕРСКОЙ</span>
+          <a href="tel:+79379603032">+7 (937) 960-30-32</a>
+        </div>
+        <div class="contact-item">
+          <span class="mono-label">ПОЧТА</span>
+          <a href="mailto:artflora2024@yandex.ru">artflora2024@yandex.ru</a>
+        </div>
+        <div class="contact-item">
+          <span class="mono-label">ЮРЛИЦО</span>
+          <span>ООО «АРТФЛОРА» · ИНН 6450117627</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-flow">
+      <section id="catalog" class="block">
+        <div class="block-head">
+          <span class="mono-label">ВИТРИНА И ПОДБОР</span>
+          <h2>Подберите букет по формату и бюджету</h2>
+        </div>
+
+        <div class="filters">
+          <div class="filter-group" role="group" aria-label="Тип композиции">
+            <button type="button" class="filter-btn active" data-cat="all">Все форматы</button>
+            <button type="button" class="filter-btn" data-cat="mono">Монобукеты</button>
+            <button type="button" class="filter-btn" data-cat="mix">Авторские сборные</button>
+            <button type="button" class="filter-btn" data-cat="box">В коробке / корзине</button>
+          </div>
+
+          <div class="budget-select">
+            <label for="budget-limit" class="mono-label">БЮДЖЕТ</label>
+            <select id="budget-limit">
+              <option value="all">Любой бюджет</option>
+              <option value="3500">До 3 500 ₽</option>
+              <option value="6000">До 6 000 ₽</option>
+              <option value="12000">До 12 000 ₽</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-list" id="catalog-list">
+          <!-- Заполняется через app.js -->
+        </div>
+      </section>
+
+      <section id="delivery" class="block block-olive">
+        <div class="block-head">
+          <span class="mono-label">КАК МЫ РАБОТАЕМ</span>
+          <h2>Сборка и доставка по Саратову</h2>
+        </div>
+        <div class="delivery-rows">
+          <div class="del-row">
+            <span class="del-key">Фото перед отправкой</span>
+            <span class="del-val">Отправляем снимок готового букета в мессенджер до выезда курьера.</span>
+          </div>
+          <div class="del-row">
+            <span class="del-key">Свежая поставка</span>
+            <span class="del-val">Собираем композицию под конкретный заказ из текущей поставки, без витринных остатков.</span>
+          </div>
+          <div class="del-row">
+            <span class="del-key">Прямой заказ дешевле</span>
+            <span class="del-val">При заказе напрямую через сайт или по телефону нет комиссии сторонних агрегаторов.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="order" class="block">
+        <div class="block-head">
+          <span class="mono-label">БЫСТРАЯ ЗАЯВКА</span>
+          <h2>Заказать букет или уточнить наличие</h2>
+        </div>
+
+        <form id="flower-form" class="flower-form" novalidate>
+          <div class="form-two">
+            <div class="field">
+              <label for="f-name">Ваше имя</label>
+              <input id="f-name" type="text" placeholder="Например, Анна" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Телефон для связи</label>
+              <input id="f-phone" type="tel" placeholder="+7 (937) 000-00-00" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-bouquet">Выбранный букет или пожелания</label>
+            <textarea id="f-bouquet" rows="3" placeholder="Нажмите «Выбрать» в каталоге выше или опишите состав и повод" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-address">Адрес доставки в Саратове (или самовывоз)</label>
+            <input id="f-address" type="text" placeholder="Улица, дом, удобное время">
+          </div>
+
+          <div class="consent-row">
+            <input type="checkbox" id="f-consent" checked required>
+            <label for="f-consent">
+              Согласен с <button type="button" class="link-btn" data-modal="privacy-modal">политикой обработки персональных данных</button> и <button type="button" class="link-btn" data-modal="offer-modal">условиями заказа</button>.
+            </label>
+          </div>
+
+          <button type="submit" class="btn-plum">Подготовить заказ</button>
+        </form>
+
+        <div id="order-result" class="order-result" hidden>
+          <div class="mono-label">ЗАКАЗ СФОРМИРОВАН</div>
+          <pre id="order-preview" class="order-preview"></pre>
+          <div class="order-actions">
+            <a id="order-mailto" href="#" class="btn-plum">Отправить на artflora2024@yandex.ru</a>
+            <button type="button" id="order-copy" class="btn-line">Скопировать текст</button>
+          </div>
+          <p id="order-status" class="order-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer id="legal" class="footer">
+        <div>
+          <strong>ООО «АРТФЛОРА»</strong>
+          <p>ИНН 6450117627 · ОГРН 1246400001528 · Регистрация 07.02.2024</p>
+          <p>410018, Саратовская область, г. Саратов, ул. Усть-Курдюмская, д. 7Б</p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="link-btn" data-modal="privacy-modal">Политика данных</button>
+          <button type="button" class="link-btn" data-modal="offer-modal">Публичная оферта</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="privacy-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="p-title">Политика обработки персональных данных</h3>
+        <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+      </div>
+      <p>Оператор: ООО «АРТФЛОРА» (ИНН 6450117627, ОГРН 1246400001528, г. Саратов, ул. Усть-Курдюмская, д. 7Б).</p>
+      <p>1. Мы запрашиваем только имя, телефон и адрес доставки для выполнения конкретного заказа букета.</p>
+      <p>2. Данные не передаются третьим лицам (кроме курьера при доставке) и не используются для спам-рассылок.</p>
+      <p>3. Связаться по вопросам данных: <a href="mailto:artflora2024@yandex.ru">artflora2024@yandex.ru</a>, тел. +7 (937) 960-30-32.</p>
+    </div>
+  </div>
+
+  <div id="offer-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="o-title" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="o-title">Публичная оферта и условия заказа</h3>
+        <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+      </div>
+      <p>1. Цветы являются живым товаром, итоговый состав и оттенок упаковки согласовываются по фото перед отправкой.</p>
+      <p>2. Продавец: ООО «АРТФЛОРА» (ИНН 6450117627, г. Саратов).</p>
+      <p>3. Оплата и время доставки подтверждаются менеджером по телефону +7 (937) 960-30-32 после оформления заявки.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
